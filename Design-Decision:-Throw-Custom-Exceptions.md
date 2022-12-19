@@ -1,6 +1,6 @@
 ## Decision
 
-> A Parthenon method should not allow exceptions that don't belong to Parthenon. It should catch all third-party exceptions and then throw a Parthenon-owned exception with the third-party exception passed to the new Parthenon exception. If the third-party exception contains valuable custom information for the exception it should be available via the Parthenon exception.
+> A Parthenon method should not throw exceptions that don't belong to Parthenon. It should catch all third-party exceptions and then throw a Parthenon-owned exception with the third-party exception passed to the new Parthenon exception. If the third-party exception contains valuable custom information for the exception it should be available via the Parthenon exception.
 
 ## Reasoning
 
