@@ -17,4 +17,4 @@ TL;DR - Removes the ability to become dependent on third-party code which improv
 This means if someone reports:
 
 * A Parthenon interface throws a third-party exception, it must be changed to throw a custom one.
-* A Parthenon exception does not contain all the information for available in the third-party exception, it must be added.
+* A Parthenon exception does not contain all the information that is available in the third-party exception, it must be added.
