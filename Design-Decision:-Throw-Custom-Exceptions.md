@@ -4,7 +4,7 @@
 
 ## Reasoning
 
-One of the way implementation details of an interface can be leaked are by third-party exceptions. If the client code catches and handles a third-party exception then they're coupled to the third-party code. The aim of Parthenon is that everything is replaceable with your own implementation having parts of Parthenon code depend on third-party exceptions - which would happen if Parthenon interfaces threw third-party exceptions. 
+One of the ways implementation details of an interface can be leaked are by third-party exceptions. If the client code catches and handles a third-party exception then they're coupled to the third-party code. The aim of Parthenon is that everything is replaceable with your own implementation having parts of Parthenon code depend on third-party exceptions - which would happen if Parthenon interfaces threw third-party exceptions. 
 
 And for many parts of Parthenon, the code is usable/extendable/etc by user developers to develop custom applications, if they depend on the third-party exception then their code also becomes dependent on the third-party code. This means if in the future there were to be a change in the third-party code or how the Parthenon code worked internally it would become a breaking change.
 
