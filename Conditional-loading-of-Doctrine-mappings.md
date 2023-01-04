@@ -2,7 +2,17 @@ One of the core principles of Parthenon is to provide a performant and scalable 
 
 ## Understanding Symfony Doctrine Autoloading
 
-Symfony will autoload Doctrine mappings for a bundle if they're found in the `resources/doctrine/` folder. To avoid this doctrine mappings are held in `resources/doctrine-mappings` and then stored in folders for each module.
+Symfony has added support for automatically detecting doctrine ORM configuration for a bundle. This is very useful as it allows you to not worry about handling it yourself. 
+
+The way it works is when your bundle is added to a Symfony application it will look for a directory in the bundle source directory that directory is `resources/doctrine`. When it finds that directory it'll load all the files that end with `.orm.xml` into the doctrine mapping configuration.
+
+### Downsides
+
+The downsides of this, for Parthenon, are that it'll load all the files and It also needs the mapping files to be in the root of that directory. Loading all the files would remove the ability to only load doctrine mappings when that module is enabled. And having all the mapping files in the same directory would remove the ability to have them neatly organised.
+
+To work around this Parthenon has its doctrine mappings in the `resources/doctrine-mappings` directory and then stored into sub-directories based on the module they are for.
+
+## Understanding Doctrine Compiler Passes
 
 ## Doctrine Compiler Pass
 
