@@ -8,12 +8,11 @@ The way it works is when your bundle is added to a Symfony application it will l
 
 ### Downsides
 
-The downsides of this, for Parthenon, are that it'll load all the files and It also needs the mapping files to be in the root of that directory. Loading all the files would remove the ability to only load doctrine mappings when that module is enabled. And having all the mapping files in the same directory would remove the ability to have them neatly organised.
+The downsides of this, for Parthenon, are that it'll load all the files, the namespace is guessed, and It also needs the mapping files to be in the root of that directory. Loading all the files would remove the ability to only load doctrine mappings when that module is enabled. The namespace for the entities are all different as each module has its own namespace. And having all the mapping files in the same directory would remove the ability to have them neatly organised.
 
 To work around this Parthenon has its doctrine mappings in the `resources/doctrine-mappings` directory and then stored into sub-directories based on the module they are for.
 
 ## Understanding Doctrine Compiler Passes
 
-## Doctrine Compiler Pass
+Doctrine ORM/ODM bundles come with compiler passes. A quick explanation of what compiler passes are is they allow you to execute code upon the compiling of the Symfony service container. This allows you to add more advanced configurations programmatically. These are added in the `build` method of the bundle class. One of the compiler passes is the load mapping compiler pass. These allow you to define the directory and namespace of the mapping files.
 
-All compiler passes are added in the `Parthenon\ParthenonBundle` class. 
