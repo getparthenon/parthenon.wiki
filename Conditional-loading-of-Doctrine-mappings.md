@@ -14,5 +14,6 @@ To work around this Parthenon has its doctrine mappings in the `resources/doctri
 
 ## Understanding Doctrine Compiler Passes
 
-Doctrine ORM/ODM bundles come with compiler passes. A quick explanation of what compiler passes are is they allow you to execute code upon the compiling of the Symfony service container. This allows you to add more advanced configurations programmatically. These are added in the `build` method of the bundle class. One of the compiler passes is the load mapping compiler pass. These allow you to define the directory and namespace of the mapping files.
+Doctrine ORM/ODM bundles come with compiler passes. A quick explanation of what compiler passes are is they allow you to execute code upon the compiling of the Symfony service container. This allows you to add more advanced configurations programmatically. These are added in the `build` method of the bundle class. One of the compiler passes is the load mapping compiler pass. These allow you to define the directory and namespace of the mapping files. 
 
+These compiler passes have a functionality that allows you to define if they're enabled based on the service container having a parameter. Not that the parameter has a value just that the parameter exists. So if you have a parameter that is a boolean value that says if the module is enabled it would always trigger the compiler pass. This means that instead when the module is enabled a special parameter is set to show that it's enabled. When it's not enabled that parameter does not exist.
